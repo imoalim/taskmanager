@@ -1,62 +1,58 @@
 package main
 
-import(
-"fmt"
-"time"
-"os"
-"bufio"
-"strings"
-) 
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"time"
+)
 
-
-type Task struct{
-
-Id int
-TaskName string
-DueDate time.Time
-TaskInfo string
-Status string
-
+type Task struct {
+	Id       int
+	TaskName string
+	DueDate  time.Time
+	TaskInfo string
+	Status   string
 }
 
-func main(){
-//var task Task
-reader := bufio.NewReader(os.Stdin)
+func main() {
+	// var task Task
+	reader := bufio.NewReader(os.Stdin)
 
-fmt.Println("Willkomen zum TaskManger")
+	fmt.Println("Willkomen zum TaskManger")
 
+	for {
 
-for{
+		fmt.Println("[1] Task erstellen")
+		fmt.Println("[2] Tasks anzeigen")
+		fmt.Println("[0] Beenden")
 
-fmt.Println("[1] Task erstellen")
-fmt.Println("[2] Tasks anzeigen")
-fmt.Println("[0] Beenden")
+		choice, err := reader.ReadString('\n')
 
-choice,err := reader.ReadString('\n')
+		input := strings.TrimSpace(choice)
+		if err != nil {
 
-input := strings.TrimSpace(choice)
-if err != nil{
+			fmt.Println("\nEingabe konnte nicht gelesen werden.")
 
-fmt.Println("\nEingabe konnte nicht gelesen werden.")
+		}
+		switch input {
 
-}
-switch input{
+		case "1":
+			fmt.Println("Task wird erstellt")
 
-case "1":
-fmt.Println("Task wird erstellt")
+		case "2":
+			fmt.Println("Task wird angezeigt")
 
-case "2":
-fmt.Println("Task wird angezeigt")
+		case "0":
+			fmt.Println("Bis bald")
+			return
 
-case "0":
-fmt.Println("Bis bald")
-return
+		default:
+			fmt.Println("\nUngültige Eingabe\nEingabe:", choice)
 
-default:
-fmt.Println("\nUngültige Eingabe\nEingabe:", choice)
+		}
 
-}
-
-}
+	}
 
 }
